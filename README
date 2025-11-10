@@ -1,0 +1,15 @@
+Тесты для сайта https://effective-mobile.ru/
+
+1. Клонировать репозиторий:
+git clone <URL_репозитория>
+cd effective-mobile
+
+2. Собрать docker образ:
+docker build -t effective-mobile-tests .
+
+3. Запустить тесты:
+docker run --rm -it effective-mobile-tests
+
+4. Отчет:
+docker cp $(docker create effective-mobile-tests):/app/allure-results ./allure-results
+allure open allure-report
